@@ -23,6 +23,10 @@ permissions:
 env:
   STEP_4_FILE: ".github/steps/4-merge-your-pull-request.md"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   find_exercise:
     if: |

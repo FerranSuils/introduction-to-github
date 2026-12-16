@@ -13,6 +13,10 @@ permissions:
 env:
   STEP_1_FILE: ".github/steps/1-create-a-branch.md"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   start_exercise:
     if: |
