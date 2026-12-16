@@ -18,6 +18,10 @@ permissions:
 env:
   STEP_3_FILE: ".github/steps/3-open-a-pull-request.md"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   find_exercise:
     name: Find Exercise Issue
